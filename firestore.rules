@@ -1,0 +1,20 @@
+rules_version = '2';
+// Equilibrio 8-8-8 (v1.0.0)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Correos que pueden usar la app (en minúsculas). Igual que CORREOS_PERMITIDOS de config.js
+    function correosPermitidos() { return ['planvida2027@gmail.com']; }
+    function permitido() {
+      return request.auth != null && request.auth.token.email != null
+        && request.auth.token.email.lower() in correosPermitidos();
+    }
+    // Cada persona solo lee y escribe sus propios datos
+    match /usuarios/{uid}/docs/{docId} {
+      allow read, delete: if permitido() && request.auth.uid == uid;
+      allow create, update: if permitido() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['j', 'u'])
+        && request.resource.data.j is string && request.resource.data.u is number;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
