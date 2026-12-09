@@ -198,6 +198,16 @@ html.oscuro .tg-col .plan{opacity:.35}
 .mes-grid .cel .n{font-size:12px;font-weight:600;align-self:center;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}
 .mes-grid .cel.hoy .n{background:var(--accent);color:#fff}
 .mes-grid .chipev{font-size:11px;border-radius:4px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;background:var(--c)}
+.tg-head .todo-lbl{font-size:10px;color:var(--mute);text-align:right;padding:5px 6px 0 0;border-top:1px solid var(--line2);line-height:1.2}
+.tg-head .todo-cel{border-left:1px solid var(--line2);border-top:1px solid var(--line2);padding:3px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tg-head .todo-cel.tareas{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.tg-head .todo-cel.hoy{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.todo-chip{font-size:11px;border-radius:4px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;max-width:100%}
+.todo-chip.entrega{color:var(--late);border:1px solid var(--late);background:var(--card)}
+.todo-chip.entrega.ok{color:var(--ok);border-color:var(--ok)}
+.todo-chip.meta{color:#fff;background:var(--S)}
+.todo-chip.tarea{border:1px solid var(--line);background:var(--card);max-width:260px}
+.todo-chip:hover{filter:brightness(.95)}
 .mes-grid .chipev.entrega{background:transparent;color:var(--late);border:1px solid var(--late)}
 .mes-grid .mas{font-size:11px;color:var(--mute);font-weight:700;padding-left:4px}
 .mes-grid .m888{display:flex;height:4px;border-radius:2px;overflow:hidden;margin-top:auto;background:var(--line2)}
