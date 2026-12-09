@@ -21,7 +21,7 @@ window.E888_CONFIG = {
   CORREOS_PERMITIDOS: ["planvida2027@gmail.com"],
 
   // Enlace oficial de la app (se usa para redirigir si activas la opción)
-  APP_URL: "https://equilibrio.fredhia.com/",
+  APP_URL: "https://equilibrio888.fredhia.com/",
   REDIRIGIR_A_APP_URL: false,
 
   // Marca que aparece en la app y en las exportaciones
