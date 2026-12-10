@@ -1,4 +1,131 @@
-# Equilibrio 8-8-8 v1.2.0 — Guía de uso
+# Equilibrio 8-8-8 v1.4.0 — Guía de uso
+
+## Novedades 1.4.0 — Hábitos de planeación (para cumplir las metas)
+
+1. **🗓 Revisión semanal guiada (15 min, 5 pasos).** Sábado o domingo revisa la semana que termina y planea la siguiente; de lunes a viernes revisa la semana anterior.
+   1. *Logros*: tareas terminadas, horas de Trabajo y Servicio por día, % de hábitos y cuánto subió cada meta.
+   2. *Pendientes*: por cada tarea sin terminar eliges pasarla a la nueva semana, dejarla sin semana, marcarla hecha o descartarla.
+   3. *En riesgo*: actividades vencidas (se ponen al día ahí mismo) y las que van 15 puntos o más abajo de lo esperado.
+   4. *Prioridades*: eliges las 3 tareas más importantes de la semana; aparecen con ⭐ en Hoy.
+   5. *Cierre*: balance 8-8-8, valor de tus indicadores, «¿qué aprendí?» y «¿qué haré distinto?»; opción de descargar el reporte PDF de la semana.
+   Se abre desde el aviso azul en **Hoy** (sáb–mar mientras no la hagas), **＋ Crear** o **Plan del mes**.
+2. **🧹 Poner al día mi plan.** En Plan anual, si hay actividades vencidas aparece «Poner al día mi plan»: en una sola ventana marcas cada una como terminada, le das nueva fecha o la cancelas (se archiva con nota).
+3. **📏 Indicador numérico por meta.** En «Editar meta» puedes definir qué mides (peso, ahorro, estudios entregados…), unidad, valor inicial y meta. En el detalle de la meta registras valores, ves la gráfica y el % del camino. Con «Avance: Por su indicador numérico» el avance de la meta sale del número. También aparece en las tarjetas de metas y en el reporte PDF.
+4. **🎯 Mis 3 de hoy + 🌙 Cerrar mi día.** Arriba de Hoy eliges las 3 tareas del día (primero salen tus ⭐ prioridades), las marcas y arrancas el cronómetro con ▶. Con «🌙 Cerrar mi día» repasas tus 3, otras tareas y hábitos, llenas huecos de tiempo con tu plan y anotas energía (😫–😄), qué salió bien y qué mejoras mañana. Después de las 7 pm aparece el recordatorio.
+5. **Recordatorios renovados**: el de la mañana pide elegir tus 3 de hoy, el de la noche es «Cierra tu día» y el del lunes es «Haz tu revisión semanal». (Si los descargaste para Google Calendar, vuelve a descargarlos para tener los textos nuevos.)
+
+**Archivos a subir para actualizar (desde 1.3.x):** `index.html`, `sw.js`, `app.js`, `hoy.js`, `anual.js`, `recordatorios.js`, `reporte.js` y el **nuevo** `plan.js`. **No subas `config.js`.**
+
+## Novedades 1.3.3 — Actividades sin tareas ya no se completan solas
+
+Antes, una actividad **sin tareas ni semanas marcadas**, en modo **Automático**, calculaba su avance por tiempo transcurrido: el día de su fecha de fin llegaba al 100 % y quedaba **Completada**, aunque no la hubieras terminado. Ahora:
+- Su avance por tiempo llega **como máximo a 99 %**.
+- Al pasar la fecha de fin queda **Retrasada** y aparece en «Requieren atención».
+- Al abrirla aparece el aviso **«El periodo de esta actividad terminó. ¿La terminaste?»** con tres botones:
+  - **✓ Sí, marcarla completada**: queda en 100 %.
+  - **＋ Agregar una tarea**: desde ese momento el avance se calcula por tareas.
+  - **📅 Cambiar la fecha de fin**.
+- Mientras no tenga tareas, su detalle avisa que el avance se calcula por tiempo.
+- Si eliges a propósito **«Por tiempo transcurrido»** (útil para actividades permanentes, como la administrativa), se completa sola al terminar su periodo, como antes.
+- El reporte ejecutivo aplica la misma regla.
+
+Al actualizar, algunas actividades importadas que tenías como «Completada» por tiempo pueden aparecer **Retrasadas**: ábrelas y confírmalas con un clic.
+
+**Para actualizar desde 1.3.2:** sube a GitHub (planvida2027-rgb → `equilibrio888`), en un solo commit: `app.js`, `anual.js`, `reporte.js` y `sw.js`. **No subas `config.js`.** Debe decir **v1.3.3**.
+
+---
+
+
+## Novedades 1.3.2 — Tareas terminadas bien visibles
+
+- **Hoy → Tareas de esta semana:** cada tarea terminada se ve con **fondo verde**, ✓ y «Terminada el (fecha)», con sus minutos reales. Arriba hay una barra con **«N de M terminadas»**. Tocar el ✓ de nuevo reabre la tarea, y aparece un aviso de qué pasó.
+- **Plan del mes** (Semanas y Lista): las tarjetas terminadas quedan en verde, con la fecha.
+- **Calendario:** los registros de una tarea terminada muestran **✓** antes del título, en Día, Semana y Mes.
+- **Editor del registro:** la casilla muestra el **estado real** de la tarea.
+  - Si ya está terminada, aparece marcada con «✓ Tarea terminada el (fecha)».
+  - Si la desmarcas y guardas, la tarea se reabre.
+  - Si no está terminada, dice «Marcar la tarea como terminada».
+
+**Para actualizar desde 1.3.1:** sube a GitHub (planvida2027-rgb → `equilibrio888`), en un solo commit: `index.html`, `app.js`, `hoy.js`, `anual.js`, `calendario.js` y `sw.js`. **No subas `config.js`.** Debe decir **v1.3.2**.
+
+---
+
+
+## Novedades 1.3.1 — Cronómetro por tarea
+
+En **Hoy → ⏱ Cronómetro**:
+- Nuevo selector **Tarea (opcional)**. Muestra tus tareas pendientes agrupadas en *Esta semana*, *Este mes* y *Meses anteriores*, con su prioridad (A, B, D, E), y se filtra por la actividad que elijas.
+- Al elegir una tarea, la app llena sola el **título**, la **actividad** y la **parte del 8-8-8**.
+- En **Tareas de esta semana**, cada tarea pendiente tiene un botón **▶** que inicia el cronómetro en esa tarea con un toque. Si ya había uno corriendo, te pregunta si lo detienes y registras.
+- Mientras corre, se ve la tarea y la casilla **Marcar la tarea como terminada al detener**.
+- Al detenerlo, el registro queda ligado a la tarea, el tiempo se **suma al tiempo real** de la tarea y, si marcaste la casilla, la tarea queda **terminada**: el avance de la actividad y de la meta sube solo.
+
+**Para actualizar desde 1.3.0:** sube a GitHub (planvida2027-rgb → `equilibrio888`), en un solo commit: `hoy.js`, `app.js` y `sw.js`. **No subas `config.js`.** Debe decir **v1.3.1**. Si aún no subiste la 1.3.0, sube primero el contenido completo de `Actualizar-v1.3.0.zip` y después estos tres.
+
+---
+
+
+## Novedades 1.3.0 — Reporte ejecutivo en PDF (avance vs lo realizado)
+
+Botón **📄 Reporte ejecutivo** en **Plan anual** y en **Ajustes**, y **📄 Reporte de esta meta** dentro de cada meta.
+
+**Al generarlo eliges:**
+- **Periodo:** esta semana, este mes, mes anterior, trimestre, año u otras fechas.
+- **Metas:** todas o solo las que marques (por ejemplo, solo tu plan de trabajo para presentarlo, sin tus metas personales). También puedes incluir las actividades sin meta.
+- **Secciones:** activas o quitas cada una.
+- **Elaboró**, **Dirigido a** y **Comentarios / acuerdos**. La app recuerda tu última selección.
+
+**Contenido del PDF (tamaño carta):**
+1. **Resumen ejecutivo** con semáforo: avance de metas vs esperado, avance ganado en el periodo, tareas planeadas vs hechas, actividades completadas y retrasadas, equilibrio 8-8-8 y hábitos. Incluye **Logros**, **Alertas** y **Foco del siguiente periodo**, que la app redacta sola.
+2. **Rueda de la vida** con el avance por área.
+3. **Evolución planeado vs real**: gráfica semana por semana.
+4. **Detalle por meta**: avance real, esperado y al inicio del periodo; indicador; tabla de actividades con fechas, % real, % esperado, **desviación**, tareas, horas y estado.
+5. **Tareas terminadas** en el periodo, con fecha.
+6. **Tiempo 8-8-8**: horas por semana, y lo registrado contra lo planeado en tus bloques.
+7. **Hábitos**: días cumplidos y % de cada uno.
+8. **Riesgos y próximos pasos**: retrasadas, desviadas (15 puntos o más abajo de lo esperado), entregas de los próximos 30 días y tareas A pendientes.
+9. **Comentarios y firma** (elaboró / recibió).
+
+**Semáforo:** verde = conforme a lo planeado; ámbar = atención; rojo = requiere acción. Desviación = avance real menos avance esperado por fechas (verde a partir de −5, rojo por debajo de −15).
+
+**Cómo se calcula lo histórico:** la app reconstruye cuánto llevabas en cada fecha con el **mes** y la **fecha en que terminaste** cada tarea, las **semanas marcadas como realizadas** y el tiempo transcurrido. Por eso la curva sale desde el primer reporte. Las actividades con avance **manual** salen con su valor actual.
+
+En el celular, el PDF se abre en el menú de compartir (WhatsApp, correo, Drive); en la computadora se descarga.
+
+**Para actualizar desde 1.2.x:** descomprime `Actualizar-v1.3.0.zip` y sube a GitHub (planvida2027-rgb → `equilibrio888`) **todo su contenido en un solo commit**: `index.html`, `app.js`, `anual.js`, `ajustes.js`, `io.js`, `reporte.js` (nuevo), `sw.js` y la carpeta **`lib`**, que trae `jspdf.umd.min.js` y `jspdf.plugin.autotable.min.js`. Arrastra la carpeta `lib` tal cual, para que los archivos queden dentro de `lib/`. **No subas `config.js`.** Abajo a la izquierda debe decir **v1.3.0**.
+
+---
+
+
+## Novedades 1.2.2 — Franja «Todo el día» en el Calendario
+
+En las vistas **Semana** y **Día**, arriba de las horas (como en Google Calendar):
+- **Todo el día:** ⚑ fin de tus actividades (✔ verde si ya está completada) y 🎯 fechas límite de tus metas, cada una en su día.
+- **Tareas** (en Semana): las tareas pendientes de esa semana, primero las A. En **Día** solo salen las **FOCO (A)**.
+- Al tocar cualquiera se abre su actividad, meta o tarea. La franja solo aparece si hay algo que mostrar.
+- En la vista **Mes** también aparecen ahora las 🎯 fechas límite de las metas.
+
+**Para actualizar desde 1.2.1:** sube a GitHub (planvida2027-rgb → `equilibrio888`), en un solo commit: `index.html`, `app.js`, `calendario.js` y `sw.js`. **No subas `config.js`.** Abajo a la izquierda debe decir **v1.2.2**.
+
+---
+
+
+## Novedades 1.2.1 — Metas en el Plan anual y rueda de la vida
+
+**Correcciones:**
+- La meta que crea **Importar mi Excel** no traía área de vida, así que la rueda no la contaba. Ahora se crea en **Desarrollo profesional · Propósito laboral**, y la que ya tenías se corrige sola al abrir la app.
+- Las metas **sin actividades** no aparecían en el cronograma de 52 semanas. Ahora **todas las metas del año** salen como encabezado, con **＋ agregar actividad**.
+- En la rueda, las áreas con metas se ven resaltadas (color y borde) aunque vayan en 0 %. Las metas sin área aparecen en un aviso con enlace para asignarla.
+
+**Nuevo en el cronograma:**
+- Vista **Metas y actividades** / **Solo metas** (tu año completo meta por meta).
+- **Plegar / Desplegar** todas las metas.
+- Cada meta lleva el color y el ícono de su área de vida.
+
+**Para actualizar desde 1.2.0:** sube a GitHub (cuenta planvida2027-rgb, repositorio `equilibrio888`), desde `Equilibrio888-publicar`, en un solo commit: `index.html`, `app.js`, `anual.js`, `io.js` y `sw.js`. **No subas `config.js`.** Cloudflare publica solo en uno o dos minutos. Abre la app, ciérrala y vuelve a abrirla: abajo a la izquierda debe decir **v1.2.1**.
+
+---
+
 
 ## Novedades 1.2.0 — Recordatorios en el celular
 
@@ -192,9 +319,11 @@ La app trabaja como Google Calendar (vistas, arrastrar, atajos de teclado) y se 
 | `habitos.js` | Círculo de hábitos |
 | `ajustes.js` | Ajustes, bienvenida, datos de ejemplo |
 | `io.js` | Importar/exportar Excel, respaldo y .ics |
+| `reporte.js` | Reporte ejecutivo en PDF: avance histórico, semáforo, gráficas y tablas |
+| `plan.js` | Revisión semanal, Mis 3 de hoy, cierre del día, poner al día el plan e indicadores de metas |
 | `recordatorios.js` | Avisos en el dispositivo y archivo de recordatorios para Google Calendar |
 | `sw.js`, `manifest.json`, `icons/` | Sin conexión e instalable |
-| `lib/` | Firebase y SheetJS (no se modifican) |
+| `lib/` | Firebase, SheetJS, jsPDF y AutoTable (no se modifican) |
 | `firestore.rules`, `_headers` | Reglas de seguridad y caché |
 
 ## Límites del plan gratuito de Firebase
