@@ -1,4 +1,27 @@
-# Equilibrio 8-8-8 v1.4.0 — Guía de uso
+# Equilibrio 8-8-8 v1.5.0 — Guía de uso
+
+## Novedades 1.5.0 — Tareas de varios días y «Mis 3 de hoy» automáticas
+
+**Tareas de varios días (🔁).** Al crear o editar una tarea, en **📅 Días en que se hace** eliges los días de su semana (L M Mi J V S D, o «L a V»). Si es algo que se repite, marca **Repetir cada semana hasta** una fecha (botón «fin de mes»). Es **una sola tarea**: ya no tienes que volver a capturarla cada semana.
+- Cada día se marca por separado: con los botones de día (L, Mi, J…) en Hoy y en Plan del mes, desde el calendario o con el ✓ (marca el día de hoy). Los días que faltan aparecen con borde punteado.
+- La tarea se completa sola al cumplir **todos** sus días. Su avance cuenta proporcional: 3 de 15 días = 20 % de esa tarea para la actividad y la meta.
+- El **tiempo estimado** es el total de la tarea.
+- Calendario (Semana y Día): la tarea aparece en la franja «Todo el día» en cada día que le toca; tocarla marca o desmarca ese día.
+- En Plan del mes la tarjeta aparece en cada semana que abarca, con sus días.
+- Si una tarea es de un solo día, también puedes marcar solo ese día: así sabes exactamente cuándo la harás.
+
+**🎯 Mis 3 de hoy automáticas.** Si no las eliges, cada día se proponen solas con lo planeado para ese día:
+1. las tareas 🔁 que te tocan ese día,
+2. tus ⭐ prioridades de la semana,
+3. las demás tareas de la semana por prioridad (A, B, D).
+
+Cambian solas de un día a otro. Si las eliges tú con **Cambiar**, se respetan ese día; con **volver a automático** regresan a la propuesta. En el selector aparece primero el grupo **📅 Le toca hoy**.
+
+También se ajustaron el cierre del día, la revisión semanal, los recordatorios, el reporte PDF y la exportación a Excel (columnas *Días* y *Días cumplidos*). En la revisión, las tareas 🔁 que siguen la próxima semana continúan solas y no se preguntan.
+
+**Archivos a subir para actualizar desde 1.4.0:** `index.html`, `sw.js`, `app.js`, `hoy.js`, `anual.js`, `calendario.js`, `plan.js`, `recordatorios.js`, `reporte.js`, `io.js` y `ajustes.js`. **No subas `config.js`.** Si todavía no subiste la 1.4.0, sube también lo de esa versión (incluye `plan.js`, que ya va en este paquete).
+
+---
 
 ## Novedades 1.4.0 — Hábitos de planeación (para cumplir las metas)
 
