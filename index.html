@@ -104,6 +104,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--T-l);border-colo
 .aviso>div{min-width:0;flex:1}.btn{max-width:100%}
 label.fila{flex-wrap:nowrap}
 .ct{display:none}
+.solo-movil{display:none}@media (max-width:1000px){.solo-movil{display:inline-flex}}
 @media (max-width:860px){.acc-hoy{width:100%;flex-wrap:wrap;gap:6px}.acc-hoy select{flex:1 1 100%;max-width:none!important}.acc-hoy .btn{flex:1 1 0;padding:7px 6px;font-size:12.5px}.acc-hoy .lg{display:none}.acc-hoy .ct{display:inline}}label.fila>input[type=checkbox],label.fila>input[type=radio]{flex:none}
 .aviso.am{background:#fff7e6;border:1px solid #fde1a8;color:#7a4b00}
 .aviso.rj{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
@@ -320,6 +321,20 @@ html.oscuro .circulo .celda{stroke:#323d4c}
 .tp-barra span{display:block;height:100%;border-radius:5px}
 .tp-barra em{position:absolute;right:0;top:-1px;transform:translateY(-100%);font-size:10.5px;font-style:normal;color:var(--mute);display:none}
 .tp-tareas{margin:4px 0 2px 10px;padding-left:8px;border-left:2px solid var(--line2)}
+.paleta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.paleta label{cursor:pointer;display:inline-flex}
+.paleta input{position:absolute;opacity:0;pointer-events:none}
+.paleta span{width:28px;height:28px;border-radius:50%;background:var(--pc);display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.paleta span.sin{width:auto;height:28px;border-radius:14px;padding:0 10px;font-size:12px;font-weight:700;background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 2px var(--pc)}
+.paleta input:checked+span{box-shadow:0 0 0 3px var(--ink)}
+.paleta input:checked+span:not(.sin)::after{content:'✓';color:#fff;font-weight:900;font-size:14px}
+.paleta input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.dot-c{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);margin-right:5px;flex:none;vertical-align:middle}
+.gantt .gb.porMeta{background:var(--mc)}
+.gantt .gb.porMeta.est-retrasado{box-shadow:inset 0 0 0 2px var(--late),0 0 0 1px var(--late)}
+.gantt .gb.porMeta.est-completado{opacity:.55}
+.ev.porMeta{background:var(--mc);box-shadow:inset 4px 0 0 var(--c),0 0 0 1px var(--card)}
+.mes-grid .chipev.porMeta{background:var(--mc);box-shadow:inset 3px 0 0 var(--c)}
 </style>
 </head>
 <body>
